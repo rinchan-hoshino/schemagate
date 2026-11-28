@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Workbench from '../../components/Workbench.astro';
+import { SITE_ORIGIN, withBase } from '../../data/routes';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Google Gemini responseSchema 400 fixer — SchemaGate',
+    url: `${SITE_ORIGIN}${withBase('/gemini-schema-400-fixer/')}`,
+    applicationCategory: 'DeveloperApplication',
+  },
+];
+---
+
+<BaseLayout
+  title="Google Gemini responseSchema 400 fixer — SchemaGate"
+  description="Fix Google Gemini 400 INVALID_ARGUMENT schema errors: inline non-cyclic $ref/$defs, detect recursive cycles, strip additionalProperties, and convert nullable type arrays."
+  canonicalPath="/gemini-schema-400-fixer/"
+  jsonLd={jsonLd}
+>
+  <div class="container">
+    <header class="page-intro">
+      <h1>Google Gemini responseSchema 400 fixer</h1>
+      <p>
+        Resolve <code>400 INVALID_ARGUMENT</code> failures by inlining non-cyclic <code>$ref</code> definitions, converting type arrays to <code>nullable: true</code>, and stripping unsupported string formats.
+      </p>
+    </header>
+
+    <Workbench
+      defaultPresetId="ref-optional-trap"
+      defaultTarget="gemini"
+      defaultGeminiMode="responseSchema"
+    />
+
+    <section class="doc-section">
+      <h2>Gemini responseSchema vs responseJsonSchema</h2>
+      <p>
+        Gemini supports two structured output fields: the legacy OpenAPI 3.0 subset (<code>responseSchema</code>) and the modern JSON Schema field (<code>responseJsonSchema</code>). Never send both in the same request.
+      </p>
+
+      <div class="ref-table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>Keyword / feature</th>
+              <th><code>responseSchema</code> (Legacy OpenAPI 3.0)</th>
+              <th><code>responseJsonSchema</code> (Modern)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>$defs</code> and <code>$ref</code></td>
+              <td>Rejected with 400. SchemaGate inlines acyclic refs and blocks cycles with exact cycle path.</td>
+              <td>Supported, including recursive schemas when nullable.</td>
+            </tr>
+            <tr>
+              <td><code>additionalProperties</code></td>
+              <td>Rejected with 400. Stripped automatically.</td>
+              <td>Accepted.</td>
+            </tr>
+            <tr>
+              <td>Nullable types</td>
+              <td>Requires <code>nullable: true</code>; rejects <code>type: ["string", "null"]</code>.</td>
+              <td>Accepts JSON Schema type arrays and <code>anyOf</code>.</td>
+            </tr>
+            <tr>
+              <td>String <code>format</code></td>
+              <td>Only <code>enum</code> and <code>date-time</code> allowed; others like <code>email</code> or <code>uuid</code> return 400.</td>
+              <td>Accepted (some formats advisory only).</td>
+            </tr>
+            <tr>
+              <td>Empty <code>""</code> in <code>enum</code></td>
+              <td>Rejected with 400. Stripped with error diagnostic.</td>
+              <td>Avoid empty enum values across providers.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

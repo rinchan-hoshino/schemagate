@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Workbench from '../components/Workbench.astro';
+import { SITE_ORIGIN, withBase } from '../data/routes';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'SchemaGate',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Web',
+    url: `${SITE_ORIGIN}${withBase('/')}`,
+    description:
+      'Client-side JSON Schema, Zod, and Pydantic v2 linter and auto-transpiler for OpenAI strict mode, Anthropic Claude tool use, Google Gemini responseSchema, and MCP tools.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+];
+---
+
+<BaseLayout
+  title="SchemaGate — Cross-LLM tool & structured output schema linter"
+  description="Lint and auto-transpile JSON Schema, Zod, and Pydantic v2 models into ready-to-use schemas for OpenAI strict mode, Claude tool use, Gemini responseSchema, and MCP."
+  canonicalPath="/"
+  jsonLd={jsonLd}
+>
+  <div class="container">
+    <header class="page-intro">
+      <h1>Cross-LLM tool &amp; structured output schema linter</h1>
+      <p>
+        Paste JSON Schema, MCP tool JSON, Zod, or Pydantic v2. Inspect provider constraints and auto-transpile for OpenAI, Claude, Gemini, and MCP entirely in your browser.
+      </p>
+    </header>
+
+    <Workbench defaultPresetId="ref-optional-trap" defaultTarget="openai" />
+
+    <section class="doc-section">
+      <h2>Provider compatibility matrix</h2>
+      <p>
+        Each LLM API enforces a different subset of JSON Schema Draft 2020-12. SchemaGate surfaces breaking rules before runtime HTTP 400 errors hit production.
+      </p>
+
+      <div class="ref-table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>OpenAI Strict</th>
+              <th>Claude Strict</th>
+              <th>Gemini responseSchema</th>
+              <th>MCP Safe</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Root <code>type: "object"</code></td>
+              <td>Required (no root <code>anyOf</code>)</td>
+              <td>Required</td>
+              <td>Recommended</td>
+              <td>Required with <code>properties: {}</code></td>
+            </tr>
+            <tr>
+              <td><code>additionalProperties: false</code></td>
+              <td>Required on every object</td>
+              <td>Required on every object</td>
+              <td>Rejected (strip keyword)</td>
+              <td>Recommended on objects</td>
+            </tr>
+            <tr>
+              <td>Optional properties</td>
+              <td>Must be in <code>required</code> + nullable</td>
+              <td>Allowed</td>
+              <td>Allowed</td>
+              <td>Allowed</td>
+            </tr>
+            <tr>
+              <td><code>$defs</code> / <code>$ref</code></td>
+              <td>Supported (no sibling keys)</td>
+              <td>Supported</td>
+              <td>Rejected in legacy (inline acyclic; cycles blocked)</td>
+              <td>Supported</td>
+            </tr>
+            <tr>
+              <td>Nullable syntax</td>
+              <td><code>type: ["string", "null"]</code> or <code>anyOf</code></td>
+              <td><code>type</code> array or <code>anyOf</code></td>
+              <td><code>nullable: true</code> (no type arrays)</td>
+              <td><code>anyOf</code> (avoids Gemini/Azure bridge failures)</td>
+            </tr>
+            <tr>
+              <td>String / numeric constraints</td>
+              <td>Strips <code>minLength</code>, <code>maxLength</code>, <code>uniqueItems</code></td>
+              <td>Relocates bounds to <code>description</code></td>
+              <td>Strips unsupported <code>format</code> &amp; empty <code>""</code> enum</td>
+              <td>Preserved as 2020-12</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="route-grid">
+        <a class="route-item" href={withBase('/openai-strict-schema/')}>
+          <h3>OpenAI strict: true fixer</h3>
+          <p>Enforce additionalProperties: false, all-required nullable fields, and oneOf to anyOf conversion.</p>
+        </a>
+        <a class="route-item" href={withBase('/gemini-schema-400-fixer/')}>
+          <h3>Gemini 400 INVALID_ARGUMENT fixer</h3>
+          <p>Inline non-cyclic $ref definitions, detect recursive cycles, and convert nullable type arrays.</p>
+        </a>
+        <a class="route-item" href={withBase('/pydantic-zod-to-mcp/')}>
+          <h3>Pydantic v2 &amp; Zod to MCP</h3>
+          <p>Convert Python BaseModel or TypeScript Zod schemas into cross-client MCP inputSchema and Claude tools.</p>
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

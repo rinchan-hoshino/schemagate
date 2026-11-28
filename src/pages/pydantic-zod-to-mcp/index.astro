@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Workbench from '../../components/Workbench.astro';
+import { SITE_ORIGIN, withBase } from '../../data/routes';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Pydantic v2 & Zod to MCP & Claude schema converter — SchemaGate',
+    url: `${SITE_ORIGIN}${withBase('/pydantic-zod-to-mcp/')}`,
+    applicationCategory: 'DeveloperApplication',
+  },
+];
+---
+
+<BaseLayout
+  title="Pydantic v2 & Zod to MCP & Claude schema converter — SchemaGate"
+  description="Convert Python Pydantic v2 BaseModel and TypeScript Zod schemas directly into cross-client MCP tools/list inputSchema and Anthropic Claude strict tool definitions."
+  canonicalPath="/pydantic-zod-to-mcp/"
+  jsonLd={jsonLd}
+>
+  <div class="container">
+    <header class="page-intro">
+      <h1>Pydantic v2 &amp; Zod to MCP &amp; Claude converter</h1>
+      <p>
+        Parse Python <code>BaseModel</code> classes or TypeScript <code>z.object()</code> definitions without executing code, and emit cross-client MCP <code>inputSchema</code> or Claude <code>input_schema</code>.
+      </p>
+    </header>
+
+    <Workbench
+      defaultPresetId="pydantic-agent-tool"
+      defaultTarget="mcp"
+    />
+
+    <section class="doc-section">
+      <h2>Cross-client MCP &amp; Claude tool schema traps</h2>
+      <p>
+        MCP servers are consumed by Claude Desktop, OpenAI Agents, GitHub Copilot, Gemini CLI, and Azure Foundry simultaneously. Small JSON Schema differences cause tool registration to fail in one client while passing in another.
+      </p>
+
+      <div class="ref-table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>Trap</th>
+              <th>Affected clients</th>
+              <th>SchemaGate fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Zero-arg tool without <code>properties: {}</code></td>
+              <td>OpenAI, Copilot, and Promptfoo MCP bridges throw <code>object schema missing properties</code>.</td>
+              <td>Always injects explicit <code>properties: {}</code> and <code>additionalProperties: false</code>.</td>
+            </tr>
+            <tr>
+              <td>Nullable type arrays <code>["string", "null"]</code></td>
+              <td>Gemini and Azure Foundry MCP clients fail to parse array-valued <code>type</code>.</td>
+              <td>Converts type arrays to <code>anyOf: [{`{ "type": "string" }`}, {`{ "type": "null" }`}]</code>.</td>
+            </tr>
+            <tr>
+              <td>Numeric/string bounds in Claude strict mode</td>
+              <td>Claude strict grammar ignores or rejects <code>ge</code>/<code>le</code>/<code>minLength</code>/<code>minItems &gt; 1</code>.</td>
+              <td>Relocates bounds into <code>description</code> matching Anthropic SDK behavior.</td>
+            </tr>
+            <tr>
+              <td>Multi-class Pydantic / Zod references</td>
+              <td>Nested models and enums need clean <code>$defs</code> + <code>$ref</code> resolution.</td>
+              <td>Parses multi-class models and multi-statement Zod schemas safely via static AST.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

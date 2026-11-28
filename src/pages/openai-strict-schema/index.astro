@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Workbench from '../../components/Workbench.astro';
+import { SITE_ORIGIN, withBase } from '../../data/routes';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'OpenAI strict: true JSON Schema fixer — SchemaGate',
+    url: `${SITE_ORIGIN}${withBase('/openai-strict-schema/')}`,
+    applicationCategory: 'DeveloperApplication',
+  },
+];
+---
+
+<BaseLayout
+  title="OpenAI strict: true JSON Schema fixer — SchemaGate"
+  description="Fix OpenAI Structured Outputs strict: true 400 errors automatically: inject additionalProperties: false, add optional fields to required as nullable, and strip unsupported keywords."
+  canonicalPath="/openai-strict-schema/"
+  jsonLd={jsonLd}
+>
+  <div class="container">
+    <header class="page-intro">
+      <h1>OpenAI strict: true JSON Schema fixer</h1>
+      <p>
+        Automatically close every object with <code>additionalProperties: false</code>, convert optional fields to required nullable types, and preserve stripped constraints in descriptions.
+      </p>
+    </header>
+
+    <Workbench
+      defaultPresetId="ref-optional-trap"
+      defaultTarget="openai"
+      defaultOpenAIMode="wrapped"
+    />
+
+    <section class="doc-section">
+      <h2>OpenAI Structured Outputs strict mode rules</h2>
+      <p>
+        When <code>strict: true</code> is enabled on <code>response_format</code> or function tools, OpenAI compiles the schema into a context-free grammar and rejects non-conforming JSON Schema with HTTP 400.
+      </p>
+
+      <div class="ref-table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>Error pattern</th>
+              <th>Why OpenAI returns 400</th>
+              <th>SchemaGate auto-fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Missing <code>additionalProperties: false</code></td>
+              <td>Every object (root, nested, and inside <code>$defs</code>) must explicitly forbid extra keys.</td>
+              <td>Injects <code>additionalProperties: false</code> recursively across all object nodes.</td>
+            </tr>
+            <tr>
+              <td>Optional keys omitted from <code>required</code></td>
+              <td>Strict mode requires every key in <code>properties</code> to appear in <code>required</code>.</td>
+              <td>Adds missing keys to <code>required</code> and converts each optional schema to nullable.</td>
+            </tr>
+            <tr>
+              <td><code>oneOf</code> or multi-branch <code>allOf</code></td>
+              <td>Only <code>anyOf</code> is supported for unions; <code>oneOf</code> is rejected.</td>
+              <td>Renames <code>oneOf</code> to <code>anyOf</code> and merges object <code>allOf</code> branches.</td>
+            </tr>
+            <tr>
+              <td><code>minLength</code>, <code>maxLength</code>, <code>uniqueItems</code></td>
+              <td>Unsupported keywords fail schema validation in strict mode.</td>
+              <td>Strips unsupported keywords and appends constraint notes to <code>description</code>.</td>
+            </tr>
+            <tr>
+              <td>Root <code>anyOf</code> or primitive</td>
+              <td>Top-level schema must be <code>type: "object"</code>.</td>
+              <td>Flags as <code>Blocked</code> so you can wrap the value in a named root property.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

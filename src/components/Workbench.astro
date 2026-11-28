@@ -1,0 +1,236 @@
+---
+import { PRESETS, getPresetById } from '../lib/presets';
+import { parseInput } from '../lib/parsers';
+import { auditAllTargets } from '../lib/targets';
+import type { GeminiMode, OpenAIWrapperMode, TargetId } from '../lib/types';
+
+interface Props {
+  defaultPresetId?: string;
+  defaultTarget?: TargetId;
+  defaultOpenAIMode?: OpenAIWrapperMode;
+  defaultGeminiMode?: GeminiMode;
+}
+
+const {
+  defaultPresetId = 'ref-optional-trap',
+  defaultTarget = 'openai',
+  defaultOpenAIMode = 'wrapped',
+  defaultGeminiMode = 'responseSchema',
+} = Astro.props;
+
+const initialPreset = getPresetById(defaultPresetId);
+const initialParse = parseInput(initialPreset.code, 'auto');
+const initialResults = initialParse.ok
+  ? auditAllTargets(initialParse.data, {
+      openaiMode: defaultOpenAIMode,
+      geminiMode: defaultGeminiMode,
+    })
+  : null;
+
+const activeResult = initialResults ? initialResults[defaultTarget] : null;
+const initialName = initialParse.ok ? initialParse.data.name : '';
+const initialDesc = initialParse.ok ? initialParse.data.description : '';
+
+const statusLabel = (s: 'ready' | 'auto-fixed' | 'blocked', count: number) => {
+  if (s === 'ready') return count > 0 ? `Ready (${count} warn)` : 'Ready';
+  if (s === 'auto-fixed') return `Auto-fixed (${count})`;
+  return `Blocked (${count})`;
+};
+
+const targetOrder: TargetId[] = ['openai', 'anthropic', 'gemini', 'mcp'];
+---
+
+<section
+  class="workbench-sheet"
+  id="schemagateWorkbench"
+  data-default-preset={defaultPresetId}
+  data-default-target={defaultTarget}
+  data-default-openai-mode={defaultOpenAIMode}
+  data-default-gemini-mode={defaultGeminiMode}
+>
+  <div class="preset-strip" role="group" aria-label="Schema presets">
+    <span class="preset-label">Presets</span>
+    {PRESETS.map((p) => (
+      <button
+        type="button"
+        class="preset-btn"
+        data-preset-id={p.id}
+        aria-pressed={p.id === defaultPresetId ? 'true' : 'false'}
+        title={p.summary}
+      >
+        {p.label}
+      </button>
+    ))}
+  </div>
+
+  <div class="workbench-grid">
+    <!-- Left Pane: Input -->
+    <div class="pane pane-input">
+      <div class="pane-toolbar">
+        <div class="segmented-control" role="group" aria-label="Input format">
+          <button type="button" class="seg-btn" data-format="auto" aria-pressed="true">Auto</button>
+          <button type="button" class="seg-btn" data-format="json" aria-pressed="false">JSON / MCP</button>
+          <button type="button" class="seg-btn" data-format="zod" aria-pressed="false">Zod</button>
+          <button type="button" class="seg-btn" data-format="pydantic" aria-pressed="false">Pydantic v2</button>
+        </div>
+        <span class="detected-note" id="detectedFormatNote">
+          Detected: {initialPreset.format.toUpperCase()}
+        </span>
+      </div>
+
+      <div class="meta-row">
+        <div class="meta-field">
+          <label for="toolNameInput">Tool name</label>
+          <input
+            id="toolNameInput"
+            class="meta-input"
+            type="text"
+            value={initialName}
+            placeholder="tool_schema"
+            spellcheck="false"
+          />
+        </div>
+        <div class="meta-field">
+          <label for="toolDescInput">Description</label>
+          <input
+            id="toolDescInput"
+            class="meta-input"
+            type="text"
+            value={initialDesc}
+            placeholder="Optional tool description"
+          />
+        </div>
+      </div>
+
+      <div class="editor-wrap">
+        <textarea
+          id="schemaInput"
+          class="code-textarea"
+          spellcheck="false"
+          aria-label="Schema input editor"
+        >{initialPreset.code}</textarea>
+        <div class="parse-error-banner" id="parseErrorBanner" hidden></div>
+      </div>
+    </div>
+
+    <!-- Right Pane: 4-Target Output & Diagnostics -->
+    <div class="pane pane-output">
+      <div class="target-tabs" role="tablist" aria-label="Provider targets">
+        {targetOrder.map((tid) => {
+          const r = initialResults?.[tid];
+          const st = r?.status ?? 'ready';
+          const cnt = r?.issues.length ?? 0;
+          return (
+            <button
+              type="button"
+              role="tab"
+              class="target-tab"
+              data-target={tid}
+              aria-selected={tid === defaultTarget ? 'true' : 'false'}
+            >
+              <span class="target-tab-name">{r?.shortLabel ?? tid}</span>
+              <span class={`status-pill status-${st}`} data-status-badge={tid}>
+                {statusLabel(st, cnt)}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div class="target-controls">
+        <div class="target-mode-wrap" id="openaiModeWrap" hidden={defaultTarget !== 'openai'}>
+          <div class="segmented-control" role="group" aria-label="OpenAI output wrapper">
+            <button
+              type="button"
+              class="seg-btn"
+              data-openai-mode="wrapped"
+              aria-pressed={defaultOpenAIMode === 'wrapped' ? 'true' : 'false'}
+            >
+              Full wrapper
+            </button>
+            <button
+              type="button"
+              class="seg-btn"
+              data-openai-mode="bare"
+              aria-pressed={defaultOpenAIMode === 'bare' ? 'true' : 'false'}
+            >
+              Bare schema
+            </button>
+          </div>
+        </div>
+
+        <div class="target-mode-wrap" id="geminiModeWrap" hidden={defaultTarget !== 'gemini'}>
+          <div class="segmented-control" role="group" aria-label="Gemini schema mode">
+            <button
+              type="button"
+              class="seg-btn"
+              data-gemini-mode="responseSchema"
+              aria-pressed={defaultGeminiMode === 'responseSchema' ? 'true' : 'false'}
+            >
+              responseSchema (Legacy)
+            </button>
+            <button
+              type="button"
+              class="seg-btn"
+              data-gemini-mode="responseJsonSchema"
+              aria-pressed={defaultGeminiMode === 'responseJsonSchema' ? 'true' : 'false'}
+            >
+              responseJsonSchema (Modern)
+            </button>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn-primary" id="copyJsonBtn">Copy JSON</button>
+          <button type="button" class="btn-subtle" id="copyMdBtn">Copy Markdown audit</button>
+          <button type="button" class="btn-subtle" id="copyShareBtn">Copy share link</button>
+        </div>
+      </div>
+
+      <div class="diagnostics-section">
+        <button
+          type="button"
+          class="diagnostics-toggle"
+          id="diagnosticsToggle"
+          aria-expanded="false"
+          aria-controls="diagnosticsList"
+        >
+          <span class="diagnostics-summary-text" id="diagnosticsSummary">
+            {activeResult
+              ? `Diagnostics (${activeResult.issues.length} ${activeResult.issues.length === 1 ? 'finding' : 'findings'})`
+              : 'Diagnostics (0 findings)'}
+          </span>
+          <span class="diagnostics-chevron" id="diagnosticsChevron">Show details</span>
+        </button>
+        <ul class="diagnostics-list" id="diagnosticsList" hidden>
+          {activeResult && activeResult.issues.length > 0 ? (
+            activeResult.issues.map((issue) => (
+              <li class="diag-item">
+                <div class="diag-head">
+                  <span class={`diag-sev diag-sev-${issue.severity}`}>
+                    {issue.severity === 'error' ? 'Error' : 'Warn'}
+                  </span>
+                  <span class="diag-path">{issue.path}</span>
+                  <span class="diag-code">{issue.code}</span>
+                </div>
+                <p class="diag-msg">{issue.message}</p>
+                {issue.fixApplied && <p class="diag-fix">Auto-fix: {issue.fixApplied}</p>}
+              </li>
+            ))
+          ) : (
+            <li class="diag-empty">No compatibility issues found for this target.</li>
+          )}
+        </ul>
+      </div>
+
+      <div class="output-wrap">
+        <pre class="output-pre"><code id="outputCode">{activeResult ? JSON.stringify(activeResult.outputJson, null, 2) : ''}</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initWorkbench } from '../lib/workbench-client';
+  initWorkbench();
+</script>

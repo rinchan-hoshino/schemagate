@@ -1,0 +1,113 @@
+---
+import '../styles/global.css';
+import { NAV_ROUTES, SITE_ORIGIN, withBase } from '../data/routes';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  jsonLd?: Record<string, unknown>[];
+}
+
+const { title, description, canonicalPath, jsonLd = [] } = Astro.props;
+const fullPath = withBase(canonicalPath);
+const canonicalUrl = `${SITE_ORIGIN}${fullPath}`;
+const currentPath = Astro.url.pathname;
+const homeHref = withBase('/');
+const sitemapHref = withBase('/sitemap.xml');
+const faviconHref = withBase('/favicon.svg');
+const ogImageUrl = `${SITE_ORIGIN}${withBase('/og-card.png')}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SchemaGate" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SchemaGate — Cross-LLM tool and structured output schema linter" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="theme-color" content="#F7F9FB" />
+    <link rel="icon" type="image/svg+xml" href={faviconHref} />
+    {jsonLd.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href={homeHref} class="brand-wordmark" aria-label="SchemaGate Home">
+          <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="4" stroke="#0284C7" stroke-width="2" />
+            <path d="M8.5 7.5H6.5V16.5H8.5M15.5 7.5H17.5V16.5H15.5" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M9.5 12.2L11.3 14L14.8 10" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>SchemaGate</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary schema tools">
+          {NAV_ROUTES.map((route) => (
+            <a
+              href={route.href}
+              class="nav-link"
+              aria-current={currentPath === route.href ? 'page' : undefined}
+            >
+              {route.navLabel}
+            </a>
+          ))}
+        </nav>
+
+        <div class="mobile-nav-wrap">
+          <select class="mobile-nav-select" id="mobileNavSelect" aria-label="Switch page">
+            {NAV_ROUTES.map((route) => (
+              <option value={route.href} selected={currentPath === route.href}>
+                {route.navLabel}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          SchemaGate &middot; 100% client-side TypeScript schema linter &amp; transpiler. Zero network calls, zero telemetry.
+        </div>
+        <div class="footer-links">
+          <a href={homeHref}>Workbench</a>
+          <a href={sitemapHref}>Sitemap</a>
+          <a href="https://rinchan-hoshino.github.io/tokenscale/" rel="noopener">TokenScale FinOps</a>
+          <a href="https://github.com/rinchan-hoshino/schemagate" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const navSelect = document.getElementById('mobileNavSelect') as HTMLSelectElement | null;
+      if (navSelect) {
+        navSelect.addEventListener('change', () => {
+          if (navSelect.value && navSelect.value !== window.location.pathname) {
+            window.location.assign(navSelect.value);
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
