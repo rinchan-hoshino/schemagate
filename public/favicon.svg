@@ -5,28 +5,12 @@
   xmlns="http://www.w3.org/2000/svg"
 >
   <path
-    d="M 22 8 L 78 8 L 92 22 Q 82 50 92 78 L 78 92 Q 50 80 22 92 L 8 78 Q 18 50 8 22 Z"
+    d="M 24 10 L 76 10 L 90 24 Q 80 50 90 76 L 76 90 L 24 90 L 10 76 Q 20 50 10 24 Z"
     fill="#0D9488"
   />
-  <!-- Curly-brace schema portal and validation check (18x 4x4px squares on 4n grid) -->
-  <g fill="#FFFFFF">
-    <rect x="36" y="36" width="4" height="4" />
-    <rect x="32" y="40" width="4" height="4" />
-    <rect x="32" y="44" width="4" height="4" />
-    <rect x="28" y="48" width="4" height="4" />
-    <rect x="32" y="52" width="4" height="4" />
-    <rect x="32" y="56" width="4" height="4" />
-    <rect x="36" y="60" width="4" height="4" />
-    <rect x="60" y="36" width="4" height="4" />
-    <rect x="64" y="40" width="4" height="4" />
-    <rect x="64" y="44" width="4" height="4" />
-    <rect x="68" y="48" width="4" height="4" />
-    <rect x="64" y="52" width="4" height="4" />
-    <rect x="64" y="56" width="4" height="4" />
-    <rect x="60" y="60" width="4" height="4" />
-    <rect x="44" y="48" width="4" height="4" />
-    <rect x="48" y="52" width="4" height="4" />
-    <rect x="52" y="44" width="4" height="4" />
-    <rect x="56" y="40" width="4" height="4" />
-  </g>
+  <!-- Symmetric Bauhaus schema gate portal + curly braces & validation diamond core (18x 4x4px squares on 4n grid, merged seam-free path) -->
+  <path
+    d="M 36 36 H 40 V 40 H 36 Z M 60 36 H 64 V 40 H 60 Z M 32 40 H 36 V 48 H 32 Z M 64 40 H 68 V 48 H 64 Z M 48 44 H 52 V 48 H 48 Z M 28 48 H 32 V 52 H 28 Z M 44 48 H 48 V 52 H 44 Z M 52 48 H 56 V 52 H 52 Z M 68 48 H 72 V 52 H 68 Z M 32 52 H 36 V 60 H 32 Z M 48 52 H 52 V 56 H 48 Z M 64 52 H 68 V 60 H 64 Z M 36 60 H 40 V 64 H 36 Z M 60 60 H 64 V 64 H 60 Z"
+    fill="#FFFFFF"
+  />
 </svg>

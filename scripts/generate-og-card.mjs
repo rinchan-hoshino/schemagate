@@ -96,10 +96,9 @@ const html = `<!doctype html>
   <div class="card">
     <div class="top">
       <div class="brand">
-        <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
-          <rect x="2" y="2" width="20" height="20" rx="4" stroke="#0284C7" stroke-width="2" />
-          <path d="M8.5 7.5H6.5V16.5H8.5M15.5 7.5H17.5V16.5H15.5" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M9.5 12.2L11.3 14L14.8 10" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <svg width="36" height="36" viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M 24 10 L 76 10 L 90 24 Q 80 50 90 76 L 76 90 L 24 90 L 10 76 Q 20 50 10 24 Z" fill="#0D9488" />
+          <path d="M 36 36 H 40 V 40 H 36 Z M 60 36 H 64 V 40 H 60 Z M 32 40 H 36 V 48 H 32 Z M 64 40 H 68 V 48 H 64 Z M 48 44 H 52 V 48 H 48 Z M 28 48 H 32 V 52 H 28 Z M 44 48 H 48 V 52 H 44 Z M 52 48 H 56 V 52 H 52 Z M 68 48 H 72 V 52 H 68 Z M 32 52 H 36 V 60 H 32 Z M 48 52 H 52 V 56 H 48 Z M 64 52 H 68 V 60 H 64 Z M 36 60 H 40 V 64 H 36 Z M 60 60 H 64 V 64 H 60 Z" fill="#FFFFFF" />
         </svg>
         <span>SchemaGate</span>
       </div>
