@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="google-site-verification" content="dwKny7ncA91Oqz_QOBBCIvQhBTfeATMObNBpGcoyJjE"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-DDKV825X66"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-DDKV825X66');
+    </script><title>Pydantic v2 &amp; Zod to MCP &amp; Claude schema converter — SchemaGate</title><meta name="description" content="Convert Python Pydantic v2 BaseModel and TypeScript Zod schemas directly into cross-client MCP tools/list inputSchema and Anthropic Claude strict tool definitions."><link rel="canonical" href="https://rinchan-hoshino.github.io/schemagate/pydantic-zod-to-mcp/"><meta property="og:type" content="website"><meta property="og:site_name" content="SchemaGate"><meta property="og:title" content="Pydantic v2 &#38; Zod to MCP &#38; Claude schema converter — SchemaGate"><meta property="og:description" content="Convert Python Pydantic v2 BaseModel and TypeScript Zod schemas directly into cross-client MCP tools/list inputSchema and Anthropic Claude strict tool definitions."><meta property="og:url" content="https://rinchan-hoshino.github.io/schemagate/pydantic-zod-to-mcp/"><meta property="og:image" content="https://rinchan-hoshino.github.io/schemagate/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="SchemaGate — Cross-LLM tool and structured output schema linter"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Pydantic v2 &#38; Zod to MCP &#38; Claude schema converter — SchemaGate"><meta name="twitter:description" content="Convert Python Pydantic v2 BaseModel and TypeScript Zod schemas directly into cross-client MCP tools/list inputSchema and Anthropic Claude strict tool definitions."><meta name="twitter:image" content="https://rinchan-hoshino.github.io/schemagate/og-card.png"><meta name="theme-color" content="#F7F9FB"><link rel="icon" href="/schemagate/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/schemagate/favicon.svg"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pydantic v2 & Zod to MCP & Claude schema converter — SchemaGate","url":"https://rinchan-hoshino.github.io/schemagate/pydantic-zod-to-mcp/","applicationCategory":"DeveloperApplication"}</script><link rel="stylesheet" href="/schemagate/_astro/index.DFhXVM93.css"></head> <body> <header class="site-header"> <div class="container header-inner"> <a href="/schemagate/" class="brand-wordmark" aria-label="SchemaGate Home"> <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"> <path d="M 24 10 L 76 10 L 90 24 Q 80 50 90 76 L 76 90 L 24 90 L 10 76 Q 20 50 10 24 Z" fill="#0D9488"></path> <path d="M 36 36 H 40 V 40 H 36 Z M 60 36 H 64 V 40 H 60 Z M 32 40 H 36 V 48 H 32 Z M 64 40 H 68 V 48 H 64 Z M 48 44 H 52 V 48 H 48 Z M 28 48 H 32 V 52 H 28 Z M 44 48 H 48 V 52 H 44 Z M 52 48 H 56 V 52 H 52 Z M 68 48 H 72 V 52 H 68 Z M 32 52 H 36 V 60 H 32 Z M 48 52 H 52 V 56 H 48 Z M 64 52 H 68 V 60 H 64 Z M 36 60 H 40 V 64 H 36 Z M 60 60 H 64 V 64 H 60 Z" fill="#FFFFFF"></path> </svg> <span>SchemaGate</span> </a> <nav class="site-nav" aria-label="Primary schema tools"> <a href="/schemagate/" class="nav-link"> Workbench </a><a href="/schemagate/openai-strict-schema/" class="nav-link"> OpenAI Strict </a><a href="/schemagate/gemini-schema-400-fixer/" class="nav-link"> Gemini 400 Fixer </a><a href="/schemagate/pydantic-zod-to-mcp/" class="nav-link" aria-current="page"> Pydantic / Zod to MCP </a> </nav> <div class="mobile-nav-wrap"> <select class="mobile-nav-select" id="mobileNavSelect" aria-label="Switch page"> <option value="/schemagate/"> Workbench </option><option value="/schemagate/openai-strict-schema/"> OpenAI Strict </option><option value="/schemagate/gemini-schema-400-fixer/"> Gemini 400 Fixer </option><option value="/schemagate/pydantic-zod-to-mcp/" selected> Pydantic / Zod to MCP </option> </select> </div> </div> </header> <main>  <div class="container"> <header class="page-intro"> <h1>Pydantic v2 &amp; Zod to MCP &amp; Claude converter</h1> <p>
+Parse Python <code>BaseModel</code> classes or TypeScript <code>z.object()</code> definitions without executing code, and emit cross-client MCP <code>inputSchema</code> or Claude <code>input_schema</code>.
+</p> </header> <section class="workbench-sheet" id="schemagateWorkbench" data-default-preset="pydantic-agent-tool" data-default-target="mcp" data-default-openai-mode="wrapped" data-default-gemini-mode="responseSchema"> <div class="preset-strip" role="group" aria-label="Schema presets"> <span class="preset-label">Presets</span> <button type="button" class="preset-btn" data-preset-id="ref-optional-trap" aria-pressed="false" title="Nested $defs, optional fields, minLength, and unsupported email format that fail across OpenAI and Gemini."> $ref + Optional 400 Trap </button><button type="button" class="preset-btn" data-preset-id="pydantic-agent-tool" aria-pressed="true" title="Multi-class Pydantic v2 BaseModel with Enum, Field() constraints, Optional union, and defaults."> Pydantic v2 Agent Tool </button><button type="button" class="preset-btn" data-preset-id="zod-structured-output" aria-pressed="false" title="Multi-statement Zod schema with nested reference, .optional(), .email(), .min()/.max(), and z.enum()."> Zod Structured Output </button><button type="button" class="preset-btn" data-preset-id="zero-arg-mcp-trap" aria-pressed="false" title="Zero-argument MCP tool missing explicit properties: {} and additionalProperties: false."> Zero-Arg MCP Gateway Trap </button><button type="button" class="preset-btn" data-preset-id="cyclic-tree-defs" aria-pressed="false" title="Recursive TreeNode $ref that triggers Gemini legacy responseSchema 400 state-machine errors."> Cyclic Tree ($defs) </button> </div> <div class="workbench-grid"> <!-- Left Pane: Input --> <div class="pane pane-input"> <div class="pane-toolbar"> <div class="segmented-control" role="group" aria-label="Input format"> <button type="button" class="seg-btn" data-format="auto" aria-pressed="true">Auto</button> <button type="button" class="seg-btn" data-format="json" aria-pressed="false">JSON / MCP</button> <button type="button" class="seg-btn" data-format="zod" aria-pressed="false">Zod</button> <button type="button" class="seg-btn" data-format="pydantic" aria-pressed="false">Pydantic v2</button> </div> <span class="detected-note" id="detectedFormatNote">
+Detected: PYDANTIC </span> </div> <div class="meta-row"> <div class="meta-field"> <label for="toolNameInput">Tool name</label> <input id="toolNameInput" class="meta-input" type="text" value="search_issues_tool" placeholder="tool_schema" spellcheck="false"> </div> <div class="meta-field"> <label for="toolDescInput">Description</label> <input id="toolDescInput" class="meta-input" type="text" value="Search repository issues with severity and pagination filters." placeholder="Optional tool description"> </div> </div> <div class="editor-wrap"> <textarea id="schemaInput" class="code-textarea" spellcheck="false" aria-label="Schema input editor">from enum import Enum
+from typing import Optional
+from pydantic import BaseModel, Field
+
+class Severity(str, Enum):
+    LOW = &quot;low&quot;
+    HIGH = &quot;high&quot;
+    CRITICAL = &quot;critical&quot;
+
+class RepoFilter(BaseModel):
+    owner: str = Field(..., min_length=1, description=&quot;GitHub organization or user&quot;)
+    repo: str = Field(..., description=&quot;Repository name&quot;)
+
+class SearchIssuesTool(BaseModel):
+    &quot;&quot;&quot;Search repository issues with severity and pagination filters.&quot;&quot;&quot;
+    target: RepoFilter
+    query: str = Field(..., min_length=3, max_length=200, description=&quot;Search query&quot;)
+    severity: Severity = Severity.HIGH
+    limit: int = Field(default=20, ge=1, le=100, description=&quot;Max results to return&quot;)
+    assignee: str | None = None
+</textarea> <div class="parse-error-banner" id="parseErrorBanner" hidden></div> </div> </div> <!-- Right Pane: 4-Target Output & Diagnostics --> <div class="pane pane-output"> <div class="target-tabs" role="tablist" aria-label="Provider targets"> <button type="button" role="tab" class="target-tab" data-target="openai" aria-selected="false"> <span class="target-tab-name">OpenAI</span> <span class="status-pill status-auto-fixed" data-status-badge="openai"> Auto-fixed (7) </span> </button><button type="button" role="tab" class="target-tab" data-target="anthropic" aria-selected="false"> <span class="target-tab-name">Claude</span> <span class="status-pill status-auto-fixed" data-status-badge="anthropic"> Auto-fixed (7) </span> </button><button type="button" role="tab" class="target-tab" data-target="gemini" aria-selected="false"> <span class="target-tab-name">Gemini</span> <span class="status-pill status-auto-fixed" data-status-badge="gemini"> Auto-fixed (8) </span> </button><button type="button" role="tab" class="target-tab" data-target="mcp" aria-selected="true"> <span class="target-tab-name">MCP</span> <span class="status-pill status-auto-fixed" data-status-badge="mcp"> Auto-fixed (3) </span> </button> </div> <div class="target-controls"> <div class="target-mode-wrap" id="openaiModeWrap" hidden> <div class="segmented-control" role="group" aria-label="OpenAI output wrapper"> <button type="button" class="seg-btn" data-openai-mode="wrapped" aria-pressed="true">
+Full wrapper
+</button> <button type="button" class="seg-btn" data-openai-mode="bare" aria-pressed="false">
+Bare schema
+</button> </div> </div> <div class="target-mode-wrap" id="geminiModeWrap" hidden> <div class="segmented-control" role="group" aria-label="Gemini schema mode"> <button type="button" class="seg-btn" data-gemini-mode="responseSchema" aria-pressed="true">
+responseSchema (Legacy)
+</button> <button type="button" class="seg-btn" data-gemini-mode="responseJsonSchema" aria-pressed="false">
+responseJsonSchema (Modern)
+</button> </div> </div> <div class="action-row"> <button type="button" class="btn-primary" id="copyJsonBtn">Copy JSON</button> <button type="button" class="btn-subtle" id="copyMdBtn">Copy Markdown audit</button> <button type="button" class="btn-subtle" id="copyShareBtn">Copy share link</button> </div> </div> <div class="diagnostics-section"> <button type="button" class="diagnostics-toggle" id="diagnosticsToggle" aria-expanded="false" aria-controls="diagnosticsList"> <span class="diagnostics-summary-text" id="diagnosticsSummary"> Diagnostics (3 findings) </span> <span class="diagnostics-chevron" id="diagnosticsChevron">Show details</span> </button> <ul class="diagnostics-list" id="diagnosticsList" hidden> <li class="diag-item"> <div class="diag-head"> <span class="diag-sev diag-sev-warn"> Warn </span> <span class="diag-path">$</span> <span class="diag-code">MCP_ADDITIONAL_PROPERTIES</span> </div> <p class="diag-msg">Root MCP inputSchema should set additionalProperties: false for cross-client strict tool bridges.</p> <p class="diag-fix">Auto-fix: Set root additionalProperties: false.</p> </li><li class="diag-item"> <div class="diag-head"> <span class="diag-sev diag-sev-error"> Error </span> <span class="diag-path">$.assignee</span> <span class="diag-code">MCP_TYPE_ARRAY_TO_ANYOF</span> </div> <p class="diag-msg">Type array [&quot;string&quot;,&quot;null&quot;] breaks Gemini and Azure Foundry MCP clients.</p> <p class="diag-fix">Auto-fix: Converted type array to anyOf union.</p> </li><li class="diag-item"> <div class="diag-head"> <span class="diag-sev diag-sev-warn"> Warn </span> <span class="diag-path">$.$defs.RepoFilter</span> <span class="diag-code">MCP_NESTED_ADDITIONAL_PROPERTIES</span> </div> <p class="diag-msg">Nested object missing additionalProperties: false for strict MCP bridges.</p> <p class="diag-fix">Auto-fix: Set additionalProperties: false.</p> </li> </ul> </div> <div class="output-wrap"> <pre class="output-pre"><code id="outputCode">{
+  &quot;name&quot;: &quot;search_issues_tool&quot;,
+  &quot;description&quot;: &quot;Search repository issues with severity and pagination filters.&quot;,
+  &quot;inputSchema&quot;: {
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;title&quot;: &quot;SearchIssuesTool&quot;,
+    &quot;properties&quot;: {
+      &quot;target&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/RepoFilter&quot;
+      },
+      &quot;query&quot;: {
+        &quot;type&quot;: &quot;string&quot;,
+        &quot;minLength&quot;: 3,
+        &quot;maxLength&quot;: 200,
+        &quot;description&quot;: &quot;Search query&quot;
+      },
+      &quot;severity&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/Severity&quot;,
+        &quot;default&quot;: &quot;Severity.HIGH&quot;
+      },
+      &quot;limit&quot;: {
+        &quot;type&quot;: &quot;integer&quot;,
+        &quot;minimum&quot;: 1,
+        &quot;maximum&quot;: 100,
+        &quot;description&quot;: &quot;Max results to return&quot;,
+        &quot;default&quot;: 20
+      },
+      &quot;assignee&quot;: {
+        &quot;anyOf&quot;: [
+          {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          {
+            &quot;type&quot;: &quot;null&quot;
+          }
+        ],
+        &quot;default&quot;: null
+      }
+    },
+    &quot;description&quot;: &quot;Search repository issues with severity and pagination filters.&quot;,
+    &quot;required&quot;: [
+      &quot;target&quot;,
+      &quot;query&quot;
+    ],
+    &quot;$defs&quot;: {
+      &quot;RepoFilter&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;title&quot;: &quot;RepoFilter&quot;,
+        &quot;properties&quot;: {
+          &quot;owner&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;minLength&quot;: 1,
+            &quot;description&quot;: &quot;GitHub organization or user&quot;
+          },
+          &quot;repo&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;description&quot;: &quot;Repository name&quot;
+          }
+        },
+        &quot;required&quot;: [
+          &quot;owner&quot;,
+          &quot;repo&quot;
+        ],
+        &quot;additionalProperties&quot;: false
+      },
+      &quot;Severity&quot;: {
+        &quot;type&quot;: &quot;string&quot;,
+        &quot;enum&quot;: [
+          &quot;low&quot;,
+          &quot;high&quot;,
+          &quot;critical&quot;
+        ]
+      }
+    },
+    &quot;additionalProperties&quot;: false
+  }
+}</code></pre> </div> </div> </div> </section> <script type="module" src="/schemagate/_astro/Workbench.astro_astro_type_script_index_0_lang.CRLpkWwh.js"></script> <section class="doc-section"> <h2>Cross-client MCP &amp; Claude tool schema traps</h2> <p>
+MCP servers are consumed by Claude Desktop, OpenAI Agents, GitHub Copilot, Gemini CLI, and Azure Foundry simultaneously. Small JSON Schema differences cause tool registration to fail in one client while passing in another.
+</p> <div class="ref-table-wrap"> <table class="ref-table"> <thead> <tr> <th>Trap</th> <th>Affected clients</th> <th>SchemaGate fix</th> </tr> </thead> <tbody> <tr> <td>Zero-arg tool without <code>properties: </code></td> <td>OpenAI, Copilot, and Promptfoo MCP bridges throw <code>object schema missing properties</code>.</td> <td>Always injects explicit <code>properties: </code> and <code>additionalProperties: false</code>.</td> </tr> <tr> <td>Nullable type arrays <code>["string", "null"]</code></td> <td>Gemini and Azure Foundry MCP clients fail to parse array-valued <code>type</code>.</td> <td>Converts type arrays to <code>anyOf: [{ &quot;type&quot;: &quot;string&quot; }, { &quot;type&quot;: &quot;null&quot; }]</code>.</td> </tr> <tr> <td>Numeric/string bounds in Claude strict mode</td> <td>Claude strict grammar ignores or rejects <code>ge</code>/<code>le</code>/<code>minLength</code>/<code>minItems &gt; 1</code>.</td> <td>Relocates bounds into <code>description</code> matching Anthropic SDK behavior.</td> </tr> <tr> <td>Multi-class Pydantic / Zod references</td> <td>Nested models and enums need clean <code>$defs</code> + <code>$ref</code> resolution.</td> <td>Parses multi-class models and multi-statement Zod schemas safely via static AST.</td> </tr> </tbody> </table> </div> </section> </div>  </main> <footer class="site-footer"> <div class="container footer-inner"> <div>
+SchemaGate &middot; 100% client-side TypeScript schema linter &amp; transpiler. Zero network calls, zero telemetry.
+</div> <div class="footer-links"> <a href="/schemagate/">Workbench</a> <a href="/schemagate/sitemap.xml">Sitemap</a> <a href="https://rinchan-hoshino.github.io/tokenscale/" rel="noopener">TokenScale FinOps</a> <a href="https://github.com/rinchan-hoshino/schemagate" rel="noopener">GitHub</a> </div> </div> </footer> <script type="module">const e=document.getElementById("mobileNavSelect");e&&e.addEventListener("change",()=>{e.value&&e.value!==window.location.pathname&&window.location.assign(e.value)});</script> </body> </html>

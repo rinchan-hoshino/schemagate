@@ -1,0 +1,162 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="google-site-verification" content="dwKny7ncA91Oqz_QOBBCIvQhBTfeATMObNBpGcoyJjE"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-DDKV825X66"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-DDKV825X66');
+    </script><title>SchemaGate — Cross-LLM tool &amp; structured output schema linter</title><meta name="description" content="Lint and auto-transpile JSON Schema, Zod, and Pydantic v2 models into ready-to-use schemas for OpenAI strict mode, Claude tool use, Gemini responseSchema, and MCP."><link rel="canonical" href="https://rinchan-hoshino.github.io/schemagate/"><meta property="og:type" content="website"><meta property="og:site_name" content="SchemaGate"><meta property="og:title" content="SchemaGate — Cross-LLM tool &#38; structured output schema linter"><meta property="og:description" content="Lint and auto-transpile JSON Schema, Zod, and Pydantic v2 models into ready-to-use schemas for OpenAI strict mode, Claude tool use, Gemini responseSchema, and MCP."><meta property="og:url" content="https://rinchan-hoshino.github.io/schemagate/"><meta property="og:image" content="https://rinchan-hoshino.github.io/schemagate/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="SchemaGate — Cross-LLM tool and structured output schema linter"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="SchemaGate — Cross-LLM tool &#38; structured output schema linter"><meta name="twitter:description" content="Lint and auto-transpile JSON Schema, Zod, and Pydantic v2 models into ready-to-use schemas for OpenAI strict mode, Claude tool use, Gemini responseSchema, and MCP."><meta name="twitter:image" content="https://rinchan-hoshino.github.io/schemagate/og-card.png"><meta name="theme-color" content="#F7F9FB"><link rel="icon" href="/schemagate/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/schemagate/favicon.svg"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SchemaGate","applicationCategory":"DeveloperApplication","operatingSystem":"Web","url":"https://rinchan-hoshino.github.io/schemagate/","description":"Client-side JSON Schema, Zod, and Pydantic v2 linter and auto-transpiler for OpenAI strict mode, Anthropic Claude tool use, Google Gemini responseSchema, and MCP tools.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script><link rel="stylesheet" href="/schemagate/_astro/index.DFhXVM93.css"></head> <body> <header class="site-header"> <div class="container header-inner"> <a href="/schemagate/" class="brand-wordmark" aria-label="SchemaGate Home"> <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"> <path d="M 24 10 L 76 10 L 90 24 Q 80 50 90 76 L 76 90 L 24 90 L 10 76 Q 20 50 10 24 Z" fill="#0D9488"></path> <path d="M 36 36 H 40 V 40 H 36 Z M 60 36 H 64 V 40 H 60 Z M 32 40 H 36 V 48 H 32 Z M 64 40 H 68 V 48 H 64 Z M 48 44 H 52 V 48 H 48 Z M 28 48 H 32 V 52 H 28 Z M 44 48 H 48 V 52 H 44 Z M 52 48 H 56 V 52 H 52 Z M 68 48 H 72 V 52 H 68 Z M 32 52 H 36 V 60 H 32 Z M 48 52 H 52 V 56 H 48 Z M 64 52 H 68 V 60 H 64 Z M 36 60 H 40 V 64 H 36 Z M 60 60 H 64 V 64 H 60 Z" fill="#FFFFFF"></path> </svg> <span>SchemaGate</span> </a> <nav class="site-nav" aria-label="Primary schema tools"> <a href="/schemagate/" class="nav-link" aria-current="page"> Workbench </a><a href="/schemagate/openai-strict-schema/" class="nav-link"> OpenAI Strict </a><a href="/schemagate/gemini-schema-400-fixer/" class="nav-link"> Gemini 400 Fixer </a><a href="/schemagate/pydantic-zod-to-mcp/" class="nav-link"> Pydantic / Zod to MCP </a> </nav> <div class="mobile-nav-wrap"> <select class="mobile-nav-select" id="mobileNavSelect" aria-label="Switch page"> <option value="/schemagate/" selected> Workbench </option><option value="/schemagate/openai-strict-schema/"> OpenAI Strict </option><option value="/schemagate/gemini-schema-400-fixer/"> Gemini 400 Fixer </option><option value="/schemagate/pydantic-zod-to-mcp/"> Pydantic / Zod to MCP </option> </select> </div> </div> </header> <main>  <div class="container"> <header class="page-intro"> <h1>Cross-LLM tool &amp; structured output schema linter</h1> <p>
+Paste JSON Schema, MCP tool JSON, Zod, or Pydantic v2. Inspect provider constraints and auto-transpile for OpenAI, Claude, Gemini, and MCP entirely in your browser.
+</p> </header> <section class="workbench-sheet" id="schemagateWorkbench" data-default-preset="ref-optional-trap" data-default-target="openai" data-default-openai-mode="wrapped" data-default-gemini-mode="responseSchema"> <div class="preset-strip" role="group" aria-label="Schema presets"> <span class="preset-label">Presets</span> <button type="button" class="preset-btn" data-preset-id="ref-optional-trap" aria-pressed="true" title="Nested $defs, optional fields, minLength, and unsupported email format that fail across OpenAI and Gemini."> $ref + Optional 400 Trap </button><button type="button" class="preset-btn" data-preset-id="pydantic-agent-tool" aria-pressed="false" title="Multi-class Pydantic v2 BaseModel with Enum, Field() constraints, Optional union, and defaults."> Pydantic v2 Agent Tool </button><button type="button" class="preset-btn" data-preset-id="zod-structured-output" aria-pressed="false" title="Multi-statement Zod schema with nested reference, .optional(), .email(), .min()/.max(), and z.enum()."> Zod Structured Output </button><button type="button" class="preset-btn" data-preset-id="zero-arg-mcp-trap" aria-pressed="false" title="Zero-argument MCP tool missing explicit properties: {} and additionalProperties: false."> Zero-Arg MCP Gateway Trap </button><button type="button" class="preset-btn" data-preset-id="cyclic-tree-defs" aria-pressed="false" title="Recursive TreeNode $ref that triggers Gemini legacy responseSchema 400 state-machine errors."> Cyclic Tree ($defs) </button> </div> <div class="workbench-grid"> <!-- Left Pane: Input --> <div class="pane pane-input"> <div class="pane-toolbar"> <div class="segmented-control" role="group" aria-label="Input format"> <button type="button" class="seg-btn" data-format="auto" aria-pressed="true">Auto</button> <button type="button" class="seg-btn" data-format="json" aria-pressed="false">JSON / MCP</button> <button type="button" class="seg-btn" data-format="zod" aria-pressed="false">Zod</button> <button type="button" class="seg-btn" data-format="pydantic" aria-pressed="false">Pydantic v2</button> </div> <span class="detected-note" id="detectedFormatNote">
+Detected: JSON </span> </div> <div class="meta-row"> <div class="meta-field"> <label for="toolNameInput">Tool name</label> <input id="toolNameInput" class="meta-input" type="text" value="create_support_ticket" placeholder="tool_schema" spellcheck="false"> </div> <div class="meta-field"> <label for="toolDescInput">Description</label> <input id="toolDescInput" class="meta-input" type="text" value="File a customer support ticket with optional billing context." placeholder="Optional tool description"> </div> </div> <div class="editor-wrap"> <textarea id="schemaInput" class="code-textarea" spellcheck="false" aria-label="Schema input editor">{
+  &quot;title&quot;: &quot;CreateSupportTicket&quot;,
+  &quot;description&quot;: &quot;File a customer support ticket with optional billing context.&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;$defs&quot;: {
+    &quot;CustomerContact&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;email&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;format&quot;: &quot;email&quot;
+        },
+        &quot;locale&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;minLength&quot;: 2,
+          &quot;maxLength&quot;: 5
+        }
+      },
+      &quot;required&quot;: [
+        &quot;email&quot;
+      ]
+    }
+  },
+  &quot;properties&quot;: {
+    &quot;subject&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;minLength&quot;: 5,
+      &quot;maxLength&quot;: 120
+    },
+    &quot;priority&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;enum&quot;: [
+        &quot;low&quot;,
+        &quot;normal&quot;,
+        &quot;urgent&quot;,
+        &quot;&quot;
+      ]
+    },
+    &quot;contact&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/CustomerContact&quot;
+    },
+    &quot;tags&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;uniqueItems&quot;: true
+    },
+    &quot;notes&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;default&quot;: null
+    }
+  },
+  &quot;required&quot;: [
+    &quot;subject&quot;,
+    &quot;contact&quot;
+  ]
+}</textarea> <div class="parse-error-banner" id="parseErrorBanner" hidden></div> </div> </div> <!-- Right Pane: 4-Target Output & Diagnostics --> <div class="pane pane-output"> <div class="target-tabs" role="tablist" aria-label="Provider targets"> <button type="button" role="tab" class="target-tab" data-target="openai" aria-selected="true"> <span class="target-tab-name">OpenAI</span> <span class="status-pill status-auto-fixed" data-status-badge="openai"> Auto-fixed (9) </span> </button><button type="button" role="tab" class="target-tab" data-target="anthropic" aria-selected="false"> <span class="target-tab-name">Claude</span> <span class="status-pill status-auto-fixed" data-status-badge="anthropic"> Auto-fixed (6) </span> </button><button type="button" role="tab" class="target-tab" data-target="gemini" aria-selected="false"> <span class="target-tab-name">Gemini</span> <span class="status-pill status-auto-fixed" data-status-badge="gemini"> Auto-fixed (10) </span> </button><button type="button" role="tab" class="target-tab" data-target="mcp" aria-selected="false"> <span class="target-tab-name">MCP</span> <span class="status-pill status-auto-fixed" data-status-badge="mcp"> Auto-fixed (3) </span> </button> </div> <div class="target-controls"> <div class="target-mode-wrap" id="openaiModeWrap"> <div class="segmented-control" role="group" aria-label="OpenAI output wrapper"> <button type="button" class="seg-btn" data-openai-mode="wrapped" aria-pressed="true">
+Full wrapper
+</button> <button type="button" class="seg-btn" data-openai-mode="bare" aria-pressed="false">
+Bare schema
+</button> </div> </div> <div class="target-mode-wrap" id="geminiModeWrap" hidden> <div class="segmented-control" role="group" aria-label="Gemini schema mode"> <button type="button" class="seg-btn" data-gemini-mode="responseSchema" aria-pressed="true">
+responseSchema (Legacy)
+</button> <button type="button" class="seg-btn" data-gemini-mode="responseJsonSchema" aria-pressed="false">
+responseJsonSchema (Modern)
+</button> </div> </div> <div class="action-row"> <button type="button" class="btn-primary" id="copyJsonBtn">Copy JSON</button> <button type="button" class="btn-subtle" id="copyMdBtn">Copy Markdown audit</button> <button type="button" class="btn-subtle" id="copyShareBtn">Copy share link</button> </div> </div> <div class="diagnostics-section"> <button type="button" class="diagnostics-toggle" id="diagnosticsToggle" aria-expanded="false" aria-controls="diagnosticsList"> <span class="diagnostics-summary-text" id="diagnosticsSummary"> Diagnostics (9 findings) </span> <span class="diagnostics-chevron" id="diagnosticsChevron">Show details</span> </button> <ul class="diagnostics-list" id="diagnosticsList" hidden> <li class="diag-item"> <div class="diag-head"> <span class="diag-sev diag-sev-error"> Error </span> <span class="diag-path">$</span> <span class="diag-code">OPENAI_ADDITIONAL_PROPERTIES</span> </div> <p class="diag-msg">OpenAI strict: true requires additionalProperties: false on every object.</p> <p class="diag-fix">Auto-fix: Set additionalProperties: false.</p> </li><li class="diag-item"> <div class="diag-head"> <span class="diag-sev diag-sev-warn"> Warn </span> <span class="diag-path">$.subject</span> <span class="diag-code">OPENAI_STRIP_MINLENGTH</span> </div> <p class="diag-msg">Keyword &quot;minLength&quot; is unsupported in OpenAI strict mode.</p> <p class="diag-fix">Auto-fix: Removed &quot;minLength&quot; and recorded (minLength: 5) in description.</p> </li><li class="diag-item"> <div class="diag-head"> <span class="diag-sev diag-sev-warn"> Warn </span> <span class="diag-path">$.subject</span> <span class="diag-code">OPENAI_STRIP_MAXLENGTH</span> </div> <p class="diag-msg">Keyword &quot;maxLength&quot; is unsupported in OpenAI strict mode.</p> <p class="diag-fix">Auto-fix: Removed &quot;maxLength&quot; and recorded (maxLength: 120) in description.</p> </li><li class="diag-item"> <div class="diag-head"> <span class="diag-sev diag-sev-warn"> Warn </span> <span class="diag-path">$.tags</span> <span class="diag-code">OPENAI_STRIP_UNIQUEITEMS</span> </div> <p class="diag-msg">Keyword &quot;uniqueItems&quot; is unsupported in OpenAI strict mode.</p> <p class="diag-fix">Auto-fix: Removed &quot;uniqueItems&quot; and recorded (uniqueItems: true) in description.</p> </li><li class="diag-item"> <div class="diag-head"> <span class="diag-sev diag-sev-error"> Error </span> <span class="diag-path">$</span> <span class="diag-code">OPENAI_ALL_REQUIRED</span> </div> <p class="diag-msg">OpenAI strict: true requires all properties in &quot;required&quot;. Missing: priority, tags, notes.</p> <p class="diag-fix">Auto-fix: Added priority, tags, notes to required and converted them to nullable.</p> </li><li class="diag-item"> <div class="diag-head"> <span class="diag-sev diag-sev-error"> Error </span> <span class="diag-path">$.$defs.CustomerContact</span> <span class="diag-code">OPENAI_ADDITIONAL_PROPERTIES</span> </div> <p class="diag-msg">OpenAI strict: true requires additionalProperties: false on every object.</p> <p class="diag-fix">Auto-fix: Set additionalProperties: false.</p> </li><li class="diag-item"> <div class="diag-head"> <span class="diag-sev diag-sev-warn"> Warn </span> <span class="diag-path">$.$defs.CustomerContact.locale</span> <span class="diag-code">OPENAI_STRIP_MINLENGTH</span> </div> <p class="diag-msg">Keyword &quot;minLength&quot; is unsupported in OpenAI strict mode.</p> <p class="diag-fix">Auto-fix: Removed &quot;minLength&quot; and recorded (minLength: 2) in description.</p> </li><li class="diag-item"> <div class="diag-head"> <span class="diag-sev diag-sev-warn"> Warn </span> <span class="diag-path">$.$defs.CustomerContact.locale</span> <span class="diag-code">OPENAI_STRIP_MAXLENGTH</span> </div> <p class="diag-msg">Keyword &quot;maxLength&quot; is unsupported in OpenAI strict mode.</p> <p class="diag-fix">Auto-fix: Removed &quot;maxLength&quot; and recorded (maxLength: 5) in description.</p> </li><li class="diag-item"> <div class="diag-head"> <span class="diag-sev diag-sev-error"> Error </span> <span class="diag-path">$.$defs.CustomerContact</span> <span class="diag-code">OPENAI_ALL_REQUIRED</span> </div> <p class="diag-msg">OpenAI strict: true requires all properties in &quot;required&quot;. Missing: locale.</p> <p class="diag-fix">Auto-fix: Added locale to required and converted them to nullable.</p> </li> </ul> </div> <div class="output-wrap"> <pre class="output-pre"><code id="outputCode">{
+  &quot;type&quot;: &quot;json_schema&quot;,
+  &quot;json_schema&quot;: {
+    &quot;name&quot;: &quot;create_support_ticket&quot;,
+    &quot;description&quot;: &quot;File a customer support ticket with optional billing context.&quot;,
+    &quot;strict&quot;: true,
+    &quot;schema&quot;: {
+      &quot;title&quot;: &quot;CreateSupportTicket&quot;,
+      &quot;description&quot;: &quot;File a customer support ticket with optional billing context.&quot;,
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;$defs&quot;: {
+        &quot;CustomerContact&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;email&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;format&quot;: &quot;email&quot;
+            },
+            &quot;locale&quot;: {
+              &quot;type&quot;: [
+                &quot;string&quot;,
+                &quot;null&quot;
+              ],
+              &quot;description&quot;: &quot;(minLength: 2) (maxLength: 5)&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;email&quot;,
+            &quot;locale&quot;
+          ],
+          &quot;additionalProperties&quot;: false
+        }
+      },
+      &quot;properties&quot;: {
+        &quot;subject&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;description&quot;: &quot;(minLength: 5) (maxLength: 120)&quot;
+        },
+        &quot;priority&quot;: {
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ],
+          &quot;enum&quot;: [
+            &quot;low&quot;,
+            &quot;normal&quot;,
+            &quot;urgent&quot;,
+            &quot;&quot;
+          ]
+        },
+        &quot;contact&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/CustomerContact&quot;
+        },
+        &quot;tags&quot;: {
+          &quot;type&quot;: [
+            &quot;array&quot;,
+            &quot;null&quot;
+          ],
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;description&quot;: &quot;(uniqueItems: true)&quot;
+        },
+        &quot;notes&quot;: {
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ],
+          &quot;default&quot;: null
+        }
+      },
+      &quot;required&quot;: [
+        &quot;subject&quot;,
+        &quot;priority&quot;,
+        &quot;contact&quot;,
+        &quot;tags&quot;,
+        &quot;notes&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  }
+}</code></pre> </div> </div> </div> </section> <script type="module" src="/schemagate/_astro/Workbench.astro_astro_type_script_index_0_lang.CRLpkWwh.js"></script> <section class="doc-section"> <h2>Provider compatibility matrix</h2> <p>
+Each LLM API enforces a different subset of JSON Schema Draft 2020-12. SchemaGate surfaces breaking rules before runtime HTTP 400 errors hit production.
+</p> <div class="ref-table-wrap"> <table class="ref-table"> <thead> <tr> <th>Rule</th> <th>OpenAI Strict</th> <th>Claude Strict</th> <th>Gemini responseSchema</th> <th>MCP Safe</th> </tr> </thead> <tbody> <tr> <td>Root <code>type: "object"</code></td> <td>Required (no root <code>anyOf</code>)</td> <td>Required</td> <td>Recommended</td> <td>Required with <code>properties: </code></td> </tr> <tr> <td><code>additionalProperties: false</code></td> <td>Required on every object</td> <td>Required on every object</td> <td>Rejected (strip keyword)</td> <td>Recommended on objects</td> </tr> <tr> <td>Optional properties</td> <td>Must be in <code>required</code> + nullable</td> <td>Allowed</td> <td>Allowed</td> <td>Allowed</td> </tr> <tr> <td><code>$defs</code> / <code>$ref</code></td> <td>Supported (no sibling keys)</td> <td>Supported</td> <td>Rejected in legacy (inline acyclic; cycles blocked)</td> <td>Supported</td> </tr> <tr> <td>Nullable syntax</td> <td><code>type: ["string", "null"]</code> or <code>anyOf</code></td> <td><code>type</code> array or <code>anyOf</code></td> <td><code>nullable: true</code> (no type arrays)</td> <td><code>anyOf</code> (avoids Gemini/Azure bridge failures)</td> </tr> <tr> <td>String / numeric constraints</td> <td>Strips <code>minLength</code>, <code>maxLength</code>, <code>uniqueItems</code></td> <td>Relocates bounds to <code>description</code></td> <td>Strips unsupported <code>format</code> &amp; empty <code>""</code> enum</td> <td>Preserved as 2020-12</td> </tr> </tbody> </table><code></code></div><code> <div class="route-grid"> <a class="route-item" href="/schemagate/openai-strict-schema/"> <h3>OpenAI strict: true fixer</h3> <p>Enforce additionalProperties: false, all-required nullable fields, and oneOf to anyOf conversion.</p> </a> <a class="route-item" href="/schemagate/gemini-schema-400-fixer/"> <h3>Gemini 400 INVALID_ARGUMENT fixer</h3> <p>Inline non-cyclic $ref definitions, detect recursive cycles, and convert nullable type arrays.</p> </a> <a class="route-item" href="/schemagate/pydantic-zod-to-mcp/"> <h3>Pydantic v2 &amp; Zod to MCP</h3> <p>Convert Python BaseModel or TypeScript Zod schemas into cross-client MCP inputSchema and Claude tools.</p> </a> </div> </code></section><code></code></div><code></code> </main> <footer class="site-footer"> <div class="container footer-inner"> <div>
+SchemaGate &middot; 100% client-side TypeScript schema linter &amp; transpiler. Zero network calls, zero telemetry.
+</div> <div class="footer-links"> <a href="/schemagate/">Workbench</a> <a href="/schemagate/sitemap.xml">Sitemap</a> <a href="https://rinchan-hoshino.github.io/tokenscale/" rel="noopener">TokenScale FinOps</a> <a href="https://github.com/rinchan-hoshino/schemagate" rel="noopener">GitHub</a> </div> </div> </footer> <script type="module">const e=document.getElementById("mobileNavSelect");e&&e.addEventListener("change",()=>{e.value&&e.value!==window.location.pathname&&window.location.assign(e.value)});</script> </body> </html>
